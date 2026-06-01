@@ -1,46 +1,132 @@
-# Benchmark Dataset Guide
+# Instance File Format
 
-This directory contains the benchmark instances for the dry bulk berth scheduling problem with maintenance and vessel shifting considerations.
+Each instance is stored in a single `.txt` file. The file consists of two main parts:
 
-## 📁 Folder Structure
+1. Global information
+2. Vessel-specific information
 
-- 📂 [C1](C1/): benchmark instances in Category C1.
-- 📂 [C2](C2/): benchmark instances in Category C2.
-- 📂 [C3](C3/): benchmark instances in Category C3.
-- 📂 [C4](C4/): benchmark instances in Category C4.
-- 📂 [C5](C5/): benchmark instances in Category C5.
-- 🧾 [INSTANCE_FILE_FORMAT.md](INSTANCE_FILE_FORMAT.md): detailed `.txt` file format.
+## Global section
 
-## 📊 Category folders
+### INSTANCE
 
-| Category | Description | # of instances |
-|---|---|---:|
-| C1 | Rolling MIP matched or closely approximated the optimal solution. | 12 |
-| C2 | Rolling MIP was worse than the Full MIP incumbent solution. | 7 |
-| C3 | Rolling MIP matched the Full MIP incumbent solution. | 5 |
-| C4 | Rolling MIP improved upon the Full MIP incumbent solution. | 44 |
-| C5 | Rolling MIP found a feasible solution when Full MIP found none. | 40 |
-| Total |  | 108 |
+```text
+INSTANCE <instance_name>
+```
 
-## 📌 Dataset Summary
+The instance identifier. The distributed file name follows the paper-style ID, such as `bsp_ds1.txt`.
 
-| Item | Value |
-|---|---:|
-| Number of instances | 108 |
-| Number of vessels | 6–101 |
-| Number of berths | 2–5 |
-| Number of brands | 9–69 |
-| Planning horizon length | 12384–21888 |
-| Maintenance-efficiency windows | 2–1072 |
+### SIZE
 
-All instance files use the paper-style file name `bsp_ds*.txt`. The original generated instance identifier is retained inside the first line of each file for traceability.
+```text
+SIZE
+N B K
+```
 
-## 📝 Notes
+- `N`: number of vessels
+- `B`: number of berths
+- `K`: number of brands
 
-- All time values are represented in discrete time units.
-- Vessel, berth, and brand indices follow the original data indexing.
-- A zero brand-berth efficiency means that the corresponding brand cannot be processed at that berth.
-- Demurrage and dispatch rates are included in each vessel's `BASIC` block.
-- The demurrage and dispatch rates in the instance files are scale-adjusted values used for the computational experiments. The original monetary values are large, so scaled values are used in the paper and the benchmark instances for numerical readability and stable reporting.
-- The first line inside each instance file may retain the original generated instance identifier; the public file name follows the paper-style `bsp_ds*.txt` identifier.
-- The metadata file provides the mapping between the public file name, the original generated file name, the original instance identifier, and the main instance characteristics.
+### TIME_RANGE
+
+```text
+TIME_RANGE
+start end
+```
+
+Defines the discrete planning horizon.
+
+### MAINTENANCE
+
+```text
+MAINTENANCE M
+berth start end ratio
+...
+```
+
+- `M`: number of berth maintenance-efficiency intervals
+- `berth`: berth index
+- `start`, `end`: start and end time indices of the interval
+- `ratio`: effective unloading efficiency ratio during the interval, where `0 <= ratio <= 1`
+
+A ratio of `1.00` indicates normal capacity, while a lower value represents reduced effective unloading capacity during planned maintenance.
+
+### BRAND_BERTH_EFFICIENCY
+
+```text
+BRAND_BERTH_EFFICIENCY R
+brand berth efficiency
+...
+```
+
+- `R`: number of brand-berth efficiency records
+- `brand`: brand index
+- `berth`: berth index
+- `efficiency`: nominal unloading rate for the brand at the berth
+
+A zero efficiency value indicates that the corresponding brand cannot be processed at that berth.
+
+### MINIMUM_WORKING_TIME_BEFORE_AFTER_SHIFTING
+
+```text
+MINIMUM_WORKING_TIME_BEFORE_AFTER_SHIFTING
+before after
+```
+
+Minimum processing-time requirements before and after vessel shifting.
+
+## Vessel section
+
+Each vessel is represented by the following blocks.
+
+### VESSEL
+
+```text
+VESSEL i
+```
+
+Vessel index.
+
+### BASIC
+
+```text
+BASIC
+arrival_time finish_laytime demurrage dispatch berthing_time shifting_time
+```
+
+- `arrival_time`: estimated time of arrival in discrete time units
+- `finish_laytime`: contractual finish laytime used to calculate demurrage or dispatch
+- `demurrage`: demurrage rate
+- `dispatch`: dispatch reward rate
+- `berthing_time`: pilotage/berthing operation time
+- `shifting_time`: pilotage/shifting operation time
+
+### BRANDS
+
+```text
+BRANDS m
+brand quantity
+...
+```
+
+- `m`: number of brands carried by the vessel
+- `brand`: brand index
+- `quantity`: unloading quantity of the brand
+
+### BERTHS
+
+```text
+BERTHS c
+b1 b2 ... bc
+```
+
+List of compatible berths for the vessel.
+
+### BERTHING_TIME_WINDOWS
+
+```text
+BERTHING_TIME_WINDOWS w
+start end
+...
+```
+
+Feasible time windows for starting berthing pilotage. These windows reflect tide-related and terminal operational restrictions.
