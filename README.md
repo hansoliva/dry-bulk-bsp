@@ -57,17 +57,6 @@ This folder contains all benchmark instance files and dataset documentation.
 
 ---
 
-### 🔎 Quick Navigation
-
-- 📂 [C1](benchmark_dataset/C1/)
-- 📂 [C2](benchmark_dataset/C2/)
-- 📂 [C3](benchmark_dataset/C3/)
-- 📂 [C4](benchmark_dataset/C4/)
-- 📂 [C5](benchmark_dataset/C5/)
-- 🧾 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md)
-
----
-
 ## 📚 Citation
 
 If you use this benchmark dataset, please cite the associated paper:
