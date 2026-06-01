@@ -22,7 +22,6 @@ This folder contains all benchmark instance files and dataset documentation.
 - 📂 [C4](benchmark_dataset/C4/): benchmark instances in Category C4.
 - 📂 [C5](benchmark_dataset/C5/): benchmark instances in Category C5.
 - 📄 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md): overview of the dataset directory.
-- 📘 [Problem Description](benchmark_dataset/PROBLEM_DESCRIPTION.md): description of the berth scheduling problem.
 - 🧾 [Instance File Format](benchmark_dataset/INSTANCE_FILE_FORMAT.md): detailed explanation of the `.txt` instance format.
 
 ### Category folders
@@ -52,7 +51,6 @@ This folder contains all benchmark instance files and dataset documentation.
 ### 🔎 Quick Navigation
 
 - 📄 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md)
-- 📘 [Problem Description](benchmark_dataset/PROBLEM_DESCRIPTION.md)
 - 🧾 [Instance File Format](benchmark_dataset/INSTANCE_FILE_FORMAT.md)
 
 ---
