@@ -34,17 +34,6 @@ This folder contains all benchmark instance files and dataset documentation.
 | C5 | Rolling MIP found a feasible solution when Full MIP found none. | 40 |
 | Total |  | 108 |
 
-## 📊 Dataset Summary
-
-| Item | Value |
-|---|---:|
-| Number of instances | 108 |
-| Number of vessels | 6–101 |
-| Number of berths | 2–5 |
-| Number of brands | 9–69 |
-| Planning horizon length | 12384–21888 |
-| Maintenance-efficiency windows | 2–1072 |
-
 ## 📝 Notes
 
 - All time values are represented in discrete time units.
