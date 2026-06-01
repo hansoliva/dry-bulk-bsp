@@ -21,8 +21,7 @@ This folder contains all benchmark instance files and dataset documentation.
 - 📂 [C3](benchmark_dataset/C3/): benchmark instances in Category C3.
 - 📂 [C4](benchmark_dataset/C4/): benchmark instances in Category C4.
 - 📂 [C5](benchmark_dataset/C5/): benchmark instances in Category C5.
-- 📄 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md): overview of the dataset directory.
-- 🧾 [Instance File Format](benchmark_dataset/INSTANCE_FILE_FORMAT.md): detailed explanation of the `.txt` instance format.
+- 🧾 [DATASET_GUIDE](benchmark_dataset/DATASET_GUIDE.md): detailed explanation of the `.txt` instance format.
 
 ### Category folders
 
@@ -46,12 +45,26 @@ This folder contains all benchmark instance files and dataset documentation.
 | Planning horizon length | 12384–21888 |
 | Maintenance-efficiency windows | 2–1072 |
 
+## 📝 Notes
+
+- All time values are represented in discrete time units.
+- Vessel, berth, and brand indices follow the original data indexing.
+- A zero brand-berth efficiency means that the corresponding brand cannot be processed at that berth.
+- Demurrage and dispatch rates are included in each vessel's `BASIC` block.
+- The demurrage and dispatch rates in the instance files are scale-adjusted values used for the computational experiments. The original monetary values are large, so scaled values are used in the paper and the benchmark instances for numerical readability and stable reporting.
+- The first line inside each instance file may retain the original generated instance identifier; the public file name follows the paper-style `bsp_ds*.txt` identifier.
+- The metadata file provides the mapping between the public file name, the original generated file name, the original instance identifier, and the main instance characteristics.
+
 ---
 
 ### 🔎 Quick Navigation
 
-- 📄 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md)
-- 🧾 [Instance File Format](benchmark_dataset/INSTANCE_FILE_FORMAT.md)
+- 📂 [C1](benchmark_dataset/C1/)
+- 📂 [C2](benchmark_dataset/C2/)
+- 📂 [C3](benchmark_dataset/C3/)
+- 📂 [C4](benchmark_dataset/C4/)
+- 📂 [C5](benchmark_dataset/C5/)
+- 🧾 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md)
 
 ---
 
