@@ -52,7 +52,7 @@ This folder contains all benchmark instance files and dataset documentation.
 
 ### 🔎 Quick Navigation
 
-- 📄 [Dataset Guide](benchmark_dataset/README.md)
+- 📄 [Dataset Guide](benchmark_dataset/DATASET_GUIDE.md)
 - 📘 [Problem Description](benchmark_dataset/PROBLEM_DESCRIPTION.md)
 - 🧾 [Instance File Format](benchmark_dataset/INSTANCE_FILE_FORMAT.md)
 - 📝 [Notes](benchmark_dataset/NOTES.md)
