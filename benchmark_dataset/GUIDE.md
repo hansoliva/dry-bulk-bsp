@@ -11,7 +11,6 @@ This directory contains the benchmark instances for the dry bulk berth schedulin
 - 📂 [C5](C5/): benchmark instances in Category C5.
 - 📘 [PROBLEM_DESCRIPTION.md](PROBLEM_DESCRIPTION.md): problem setting and operational features.
 - 🧾 [INSTANCE_FILE_FORMAT.md](INSTANCE_FILE_FORMAT.md): detailed `.txt` file format.
-- 📝 [NOTES.md](NOTES.md): notes on indexing, time units, cost scaling, and naming.
 
 ## 📊 Category folders
 
@@ -36,3 +35,13 @@ This directory contains the benchmark instances for the dry bulk berth schedulin
 | Maintenance-efficiency windows | 2–1072 |
 
 All instance files use the paper-style file name `bsp_ds*.txt`. The original generated instance identifier is retained inside the first line of each file for traceability.
+
+## 📝 Notes
+
+- All time values are represented in discrete time units.
+- Vessel, berth, and brand indices follow the original data indexing.
+- A zero brand-berth efficiency means that the corresponding brand cannot be processed at that berth.
+- Demurrage and dispatch rates are included in each vessel's `BASIC` block.
+- The demurrage and dispatch rates in the instance files are scale-adjusted values used for the computational experiments. The original monetary values are large, so scaled values are used in the paper and the benchmark instances for numerical readability and stable reporting.
+- The first line inside each instance file may retain the original generated instance identifier; the public file name follows the paper-style `bsp_ds*.txt` identifier.
+- The metadata file provides the mapping between the public file name, the original generated file name, the original instance identifier, and the main instance characteristics.
