@@ -9,7 +9,6 @@ This directory contains the benchmark instances for the dry bulk berth schedulin
 - 📂 [C3](C3/): benchmark instances in Category C3.
 - 📂 [C4](C4/): benchmark instances in Category C4.
 - 📂 [C5](C5/): benchmark instances in Category C5.
-- 📘 [PROBLEM_DESCRIPTION.md](PROBLEM_DESCRIPTION.md): problem setting and operational features.
 - 🧾 [INSTANCE_FILE_FORMAT.md](INSTANCE_FILE_FORMAT.md): detailed `.txt` file format.
 
 ## 📊 Category folders
