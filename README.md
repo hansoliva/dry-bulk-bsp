@@ -23,7 +23,7 @@ This folder contains all benchmark instance files and dataset documentation.
 - 📂 [C5](benchmark_dataset/C5/): benchmark instances in Category C5.
 - 🧾 [DATASET_GUIDE](benchmark_dataset/DATASET_GUIDE.md): detailed explanation of the `.txt` instance format.
 
-### Category folders
+### 📌 Category folders
 
 | Category | Description | # of instances |
 |---|---|---:|
