@@ -2,7 +2,7 @@
 
 ## 📌 Introduction
 
-This repository provides benchmark instances for a **dry bulk berth scheduling problem with maintenance and vessel shifting considerations**.
+This repository provides benchmark instances for a **dry bulk berth scheduling problem with maintenance and vessel shifting considerations**
 
 The dataset contains **108 instances** used in the computational experiments of the associated paper, *A Matheuristic Approach for Dry Bulk Berth Scheduling with Maintenance and Vessel Shifting Considerations*.
 
@@ -63,3 +63,4 @@ For questions about the dataset, file formats, or computational experiments, ple
 - **Hansol Kim** — hansol@postech.ac.kr
 - **Seonggyun Hong** — sskk628@postech.ac.kr
 - **Byung-In Kim** — bkim@postech.ac.kr
+
