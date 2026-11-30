@@ -7,16 +7,11 @@ Each instance is stored in a single `.txt` file. The file consists of two main p
 
 Blocks are separated by blank lines, and values on a line are separated by tabs.
 
-## Units and scaling
+## Units
 
 - **Time.** All times are integer time units of **10 minutes** (144 time units = 1 day).
 - **Quantities.** Cargo quantities are in tons.
-- **Costs.** Demurrage rates, dispatch rates and the shifting cost are divided by a common factor of **5,000,000**.
-  - This is the scaling of the objective values reported in the paper.
-  - The objective value of a schedule computed from a `.txt` file (see [Objective function](#objective-function)) is therefore directly comparable with the `Obj` and `LB` values in `results.csv` and in Table D.2 of the paper.
-- **Precision.** Real numbers are written with enough digits to reproduce the paper:
-  - 10 decimals for rates, efficiencies and maintenance ratios;
-  - 3 decimals for quantities.
+- **Costs.** Demurrage rates, dispatch rates and the shifting cost are in the same cost unit as the objective values in `results.csv` and in the paper. The objective value of a schedule computed from a `.txt` file (see [Objective function](#objective-function)) is therefore directly comparable with those values.
 
 ## Global section
 
@@ -59,7 +54,7 @@ berth start end ratio
 - `M`: number of berth capacity intervals
 - `berth`: berth index
 - `start`, `end`: the interval covers the time units `start, ..., end - 1`
-- `ratio`: share of the unloading capacity of the berth that is available during the interval, `0 <= ratio <= 1`
+- `ratio`: share of the unloading capacity of the berth that is available during the interval, `0 < ratio <= 1`
 
 The ratio equals the number of unloaders in service divided by the number of unloaders of the berth. Planned maintenance takes unloaders out of service.
 - A ratio of `1.0` means that all unloaders of the berth are in service.
@@ -104,7 +99,7 @@ SHIFTING_COST
 cost
 ```
 
-The cost of one vessel shift, in the scaled cost unit. It is the same for all vessels.
+The cost of one vessel shift, in the same cost unit as the demurrage and dispatch rates. It is the same for all vessels.
 
 ## Vessel section
 
@@ -127,8 +122,8 @@ arrival_time finish_laytime demurrage dispatch berthing_time shifting_time
 
 - `arrival_time`: estimated time of arrival (ETA)
 - `finish_laytime`: contractual finish laytime `D`; the vessel pays demurrage if its unloading ends after `D`, and receives dispatch if it ends earlier
-- `demurrage`: demurrage rate, cost per time unit (scaled)
-- `dispatch`: dispatch rate, reward per time unit (scaled)
+- `demurrage`: demurrage rate, cost per time unit
+- `dispatch`: dispatch rate, reward per time unit
 - `berthing_time`: duration of the berthing pilotage, in time units
 - `shifting_time`: duration of the shifting pilotage, in time units
 
@@ -216,7 +211,7 @@ One row per instance.
 
 ### `results.csv`
 
-The results of the paper (Table D.2), in the scaled cost unit.
+The results of the four methods reported in the paper.
 
 | Column | Description |
 |---|---|

@@ -21,9 +21,9 @@ This folder contains all benchmark instance files and the dataset documentation.
 - 📂 [M](benchmark_dataset/M/): medium instances `M1`–`M20`.
 - 📂 [L](benchmark_dataset/L/): large instances `L1`–`L20`.
 - 📂 [XL](benchmark_dataset/XL/): extra-large instances `XL1`–`XL20`.
-- 🧾 [DATASET_GUIDE](benchmark_dataset/DATASET_GUIDE.md): explanation of the `.txt` instance format, units, scaling and objective function.
+- 🧾 [DATASET_GUIDE](benchmark_dataset/DATASET_GUIDE.md): explanation of the `.txt` instance format, units and objective function.
 - 📊 [instance_metadata.csv](benchmark_dataset/instance_metadata.csv): main characteristics of each instance.
-- 📊 [results.csv](benchmark_dataset/results.csv): objective values, lower bounds and run times of the four methods in the paper (Table D.2).
+- 📊 [results.csv](benchmark_dataset/results.csv): objective values, lower bounds and run times of the four methods in the paper.
 
 ### 📊 Size classes
 
@@ -42,8 +42,7 @@ This folder contains all benchmark instance files and the dataset documentation.
 ## 📝 Notes
 
 - **Time.** All time values are integer time units of 10 minutes.
-- **Costs.** Demurrage rates, dispatch rates and the shifting cost are divided by a common factor of 5,000,000, the scaling of the objective values in the paper.
-  - The objective value of a schedule computed from a `.txt` file is therefore directly comparable with the values in `results.csv` and in the paper.
+- **Costs.** The objective value of a schedule computed from a `.txt` file is directly comparable with the values in `results.csv` and in the paper.
 - **Maintenance.** Its effect is given as the share of the unloading capacity of each berth that is available in each time interval (`MAINTENANCE` block).
 - **Efficiency.** A zero brand-berth efficiency means that the brand cannot be unloaded at that berth.
 - **Indexing.** Brand and berth indices follow the original data indexing, so they are not consecutive within an instance.
