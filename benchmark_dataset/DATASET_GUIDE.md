@@ -175,7 +175,7 @@ Because of dispatch, the objective value can be negative.
 
 ## Main operational rules
 
-The full model is given in Sections 3 and 4 of the paper. In short:
+The full problem description (Section 3) and mathematical model (Section 4) are given in the paper. In short:
 
 **Berth occupancy**
 - A berth serves at most one vessel at a time.
